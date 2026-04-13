@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- وضع لوغو بصيغة PNG أو ICO -->
+    <link rel="icon" type="image/png" href="src/images/amjad logo.jpg">
+    <title>Amjad Tareekh | Software Developer & System Architect</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-body: #030305;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --accent: #7c4dff;
+            --accent-light: #b388ff;
+            --accent-glow: rgba(124, 77, 255, 0.4);
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            --container-w: 1200px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container { 
+            width: 100%;
+            max-width: var(--container-w); 
+            margin: 0 auto; 
+            padding: 0 1.5rem; 
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        /* --- UI Components --- */
+        .section-padding { padding: clamp(60px, 10vw, 120px) 0; }
+        
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 100px;
+            background: rgba(124, 77, 255, 0.1);
+            color: var(--accent-light);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid rgba(124, 77, 255, 0.2);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title { margin-bottom: clamp(30px, 5vw, 60px); }
+        .section-title h2 { 
+            font-family: 'Outfit', sans-serif; 
+            font-size: clamp(1.8rem, 5vw, 3rem); 
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .section-title h2 span {
+            background: linear-gradient(to right, var(--accent-light), #448aff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- Navbar --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%; height: clamp(70px, 10vh, 90px);
+            display: flex; align-items: center;
+            background: rgba(3, 3, 5, 0.7);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Outfit', sans-serif; font-weight: 900; font-size: clamp(1.2rem, 3vw, 1.6rem); letter-spacing: -0.5px; }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: clamp(1rem, 2vw, 2.5rem); }
+        .nav-links a { font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); }
+        .nav-links a:hover { color: var(--text-primary); }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 80px;
+            overflow: hidden;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: clamp(2rem, 5vw, 4rem);
+            align-items: center;
+        }
+        .hero-content h1 { 
+            font-family: 'Outfit', sans-serif; 
+            font-size: clamp(2.5rem, 8vw, 5.5rem); 
+            font-weight: 900;
+            line-height: 1;
+            margin: 15px 0;
+            letter-spacing: -2px;
+        }
+        .hero-content p { font-size: clamp(1rem, 2vw, 1.25rem); color: var(--text-secondary); margin-bottom: 40px; max-width: 600px; }
+        
+        .hero-image-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+        .profile-blob {
+            width: clamp(250px, 40vw, 400px);
+            height: clamp(250px, 40vw, 400px);
+            background: linear-gradient(var(--accent), #448aff);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            position: relative;
+            overflow: hidden;
+            animation: morph 8s ease-in-out infinite;
+            box-shadow: 0 20px 50px var(--accent-glow);
+        }
+        .profile-blob img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(10%);
+        }
+
+        /* --- Certificates Section Styling --- */
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(clamp(260px, 100%, 300px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .cert-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent), #448aff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .cert-info h4 { 
+            font-size: 1.1rem; 
+            margin-bottom: 10px; 
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-primary);
+        }
+
+        .cert-info p { 
+            font-size: 0.85rem; 
+            color: var(--text-secondary); 
+            margin-bottom: 5px; 
+        }
+
+        .cert-date { 
+            font-size: 0.75rem; 
+            color: var(--accent-light); 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px;
+        }
+
+        /* تعديل بسيط لبطاقة الـ Glass Card لتعمل مع الشهادات */
+        #certificates .glass-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        @keyframes morph {
+            0%, 100% { border-radius: 40% 60% 70% 30% / 40% 40% 60% 50%; }
+            34% { border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%; }
+            67% { border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%; }
+        }
+
+        .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn {
+            padding: clamp(12px, 2vw, 16px) clamp(24px, 4vw, 36px);
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: clamp(0.9rem, 1.5vw, 1rem);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 10px 30px var(--accent-glow); }
+        .btn-primary:hover { transform: translateY(-5px); box-shadow: 0 20px 40px var(--accent-glow); }
+        .btn-outline { border: 2px solid var(--accent); color: white; background: transparent; }
+        .btn-outline:hover { background: var(--accent); transform: translateY(-5px); }
+
+        /* --- About Section --- */
+        .about-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: clamp(2rem, 8vw, 5rem);
+            align-items: center;
+        }
+        .about-text h3 { font-family: 'Outfit', sans-serif; font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 1.5rem; color: var(--accent-light); }
+        .about-text p { font-size: clamp(1rem, 1.5vw, 1.1rem); color: var(--text-secondary); margin-bottom: 1.5rem; }
+
+        /* --- Cards Aesthetic --- */
+        .glass-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: clamp(16px, 3vw, 24px);
+            padding: clamp(20px, 4vw, 40px);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            height: 100%;
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent);
+            transform: translateY(-10px);
+        }
+
+        /* --- Projects Grid --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(clamp(280px, 100%, 350px), 1fr));
+            gap: 2rem;
+        }
+        .project-img-box {
+            aspect-ratio: 16 / 10;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            background: #15151a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .project-img-box img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; transition: var(--transition); }
+        .glass-card:hover .project-img-box img { opacity: 1; transform: scale(1.05); }
+        
+        .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 20px; }
+        .project-tag { font-size: 0.7rem; color: var(--text-secondary); background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); }
+
+        /* --- Contact --- */
+        .contact-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: clamp(2rem, 5vw, 4rem);
+        }
+        .contact-form {
+            display: grid;
+            gap: 1.2rem;
+        }
+        .input-group input, .input-group textarea {
+            width: 100%;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            padding: 16px;
+            border-radius: 12px;
+            color: white;
+            font-family: inherit;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+        .input-group input:focus, .input-group textarea:focus {
+            border-color: var(--accent);
+            background: rgba(124, 77, 255, 0.05);
+            outline: none;
+        }
+
+        /* --- Testimonials Styling --- */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(clamp(280px, 100%, 450px), 1fr));
+            gap: 2.5rem;
+        }
+
+        .testimonial-card {
+            position: relative;
+            padding: clamp(30px, 5vw, 50px);
+        }
+
+        .quote-icon {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .testimonial-content p {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .testimonial-user {
+            display: flex;
+            flex-direction: column; /* Vertical alignment for a cleaner look */
+            align-items: center;
+            text-align: center;
+            gap: 15px;
+        }
+
+        /* --- CSS Zoom Effect (No JS) --- */
+        .zoom-box input[type="checkbox"] {
+            display: none;
+        }
+
+        .zoom-label {
+            width: 120px; /* Larger square size */
+            height: 120px;
+            border-radius: 16px; /* Modern rounded corners for square shape */
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            border: 2px solid var(--accent);
+            display: block;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+
+        .zoom-label img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .zoom-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(124, 77, 255, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .zoom-label:hover .zoom-overlay {
+            opacity: 1;
+        }
+
+        /* Full Screen View (No JS Modal) */
+        .full-screen-view {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 3, 5, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+            padding: 20px;
+        }
+
+        .full-screen-view img {
+            max-width: 90%;
+            max-height: 70vh;
+            border-radius: 20px;
+            box-shadow: 0 0 50px var(--accent-glow);
+            transform: scale(0.8);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .full-screen-view h3 {
+            margin-top: 30px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            color: var(--accent-light);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Zoom Activation via Checkbox */
+        .zoom-box input:checked ~ .full-screen-view {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .zoom-box input:checked ~ .full-screen-view img {
+            transform: scale(1);
+        }
+
+        .user-info h4 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-primary);
+            font-size: 0.95rem; /* Small, elegant title */
+            margin-bottom: 4px;
+        }
+
+        .user-info p {
+            font-size: 0.75rem; /* Smaller job description */
+            margin: 0;
+            color: var(--accent-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Personal Profile Section Styling --- */
+        #personal-profile {
+            background: linear-gradient(to bottom, transparent, rgba(124, 77, 255, 0.02));
+        }
+
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Positioning the badge ABOVE the video grid */
+        .badge-container {
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 100px;
+            background: rgba(124, 77, 255, 0.1);
+            color: var(--accent-light);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border: 1px solid rgba(124, 77, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        .badge:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .interview-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: clamp(3rem, 6vw, 6rem);
+            align-items: center;
+        }
+
+        /* Adjusting the section spacing for a premium feel */
+        .section-padding {
+            padding: clamp(80px, 12vw, 150px) 0;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding: 12px;
+            border-radius: 35px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+            transition: var(--transition);
+        }
+
+        .video-wrapper:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 50px 100px rgba(124, 77, 255, 0.2);
+        }
+
+        .video-placeholder {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        .video-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.5; /* Darker for better button visibility */
+            transition: var(--transition);
+        }
+
+        .video-wrapper:hover .video-placeholder img {
+            transform: scale(1.05);
+            opacity: 0.4;
+        }
+
+        /* Play Button Styling */
+        .play-button-outer {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: clamp(70px, 10vw, 90px);
+            height: clamp(70px, 10vw, 90px);
+            background: var(--accent-glow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .play-button-inner {
+            width: 65px;
+            height: 65px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px var(--accent-glow);
+            animation: pulse 2s infinite;
+        }
+
+        .play-button-inner i {
+            color: white;
+            font-size: 1.4rem;
+            margin-left: 5px;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(124, 77, 255, 0.7); }
+            70% { box-shadow: 0 0 0 25px rgba(124, 77, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(124, 77, 255, 0); }
+        }
+
+        /* Content Side Styling */
+        .interview-text-content .interview-heading {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.5rem, 3vw, 3.2rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            letter-spacing: -1px;
+        }
+
+        .interview-text-content .interview-heading span {
+            background: linear-gradient(to right, var(--accent-light), #448aff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .interview-description {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            margin-bottom: 35px;
+            max-width: 550px;
+            line-height: 1.8;
+        }
+
+        .interview-highlight {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 4px solid var(--accent);
+            padding: 30px;
+            border-radius: 0 20px 20px 0;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+        }
+
+        .interview-highlight i {
+            color: var(--accent);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: block;
+            opacity: 0.8;
+        }
+
+        .interview-highlight p {
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .profile-video-tag {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* This makes it fill the 16:9 box */
+            border-radius: 20px;
+            display: block;
+        }
+
+        .video-wrapper.is-playing #playBtn {
+            opacity: 0;
+            pointer-events: none; /* Prevents clicking the button while it's invisible */
+            transform: translate(-50%, -50%) scale(1.2); /* Optional: zoom out effect while fading */
+        }
+
+        /* Ensure the button has a transition for the fade effect */
+        #playBtn {
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            z-index: 10;
+        }
+
+        /* Optional: show pointer cursor on the video itself */
+        #myVideo {
+            cursor: pointer;
+        }
+
+        /* --- View Certificate Button --- */
+        .view-cert-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-light);
+            border: 1px solid var(--accent);
+            background: rgba(124, 77, 255, 0.05);
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .view-cert-btn:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* --- Pure CSS Lightbox System --- */
+        .cert-toggle {
+            display: none; /* Hide the checkbox */
+        }
+
+        .cert-lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 3, 5, 0.98);
+            backdrop-filter: blur(15px);
+            z-index: 10000;
+            display: none; /* Hidden by default */
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .cert-lightbox img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 12px;
+            box-shadow: 0 0 50px var(--accent-glow);
+            transform: scale(0.8);
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        /* Show Lightbox when checkbox is checked */
+        .cert-toggle:checked + .cert-lightbox {
+            display: flex;
+            opacity: 1;
+        }
+
+        .cert-toggle:checked + .cert-lightbox img {
+            transform: scale(1);
+        }
+
+        /* --- 1. Personal Profile Styles --- */
+        #personal-profile {
+            padding: clamp(60px, 10vw, 120px) 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(124, 77, 255, 0.02) 100%);
+        }
+
+        .profile-top-header {
+            width: 100%;
+            margin-bottom: 3rem;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .profile-badge {
+            padding: 8px 20px;
+            background: rgba(124, 77, 255, 0.1);
+            border: 1px solid rgba(124, 77, 255, 0.2);
+            border-radius: 100px;
+            color: var(--accent-light);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .profile-custom-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: clamp(2rem, 5vw, 5rem);
+            align-items: center;
+        }
+
+        .video-frame-container {
+            position: relative;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: 35px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .video-inner {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            border-radius: 22px;
+            overflow: hidden;
+        }
+
+        .video-inner video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+        }
+
+        .video-frame-container.is-playing #playBtn {
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(1.2);
+        }
+
+        /* --- 2. Certificates Lightbox Styles --- */
+        .cert-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 3, 5, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 10000;
+            display: none; 
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .cert-modal img {
+            max-width: 90%;
+            max-height: 70vh;
+            border-radius: 12px;
+            box-shadow: 0 0 50px var(--accent-glow);
+            transform: scale(0.8);
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            margin-bottom: 25px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            z-index: 10001;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: #ff4d4d;
+            transform: rotate(90deg);
+        }
+
+        .modal-caption {
+            text-align: center;
+            color: white;
+        }
+
+        .modal-caption h3 {
+            color: var(--accent-light);
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .cert-checkbox { display: none; }
+        .cert-checkbox:checked + .cert-modal { display: flex; opacity: 1; }
+        .cert-checkbox:checked + .cert-modal img { transform: scale(1); }
+
+        @media (max-width: 992px) {
+            .profile-custom-grid { grid-template-columns: 1fr; text-align: center; }
+            .profile-top-header { justify-content: center; }
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 992px) {
+            .interview-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3.5rem;
+            }
+            
+            .badge-container {
+                justify-content: center;
+            }
+
+            .interview-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .interview-highlight {
+                border-left: none;
+                border-top: 4px solid var(--accent);
+                border-radius: 20px;
+                max-width: 600px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        /* --- Responsive Queries --- */
+        @media (max-width: 992px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-content p { margin-left: auto; margin-right: auto; }
+            .hero-btns { justify-content: center; }
+            .hero-image-container { order: -1; margin-bottom: 2rem; }
+            .about-layout { text-align: center; }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links { display: none; } /* Could add a hamburger menu if needed */
+            .section-padding { padding: 50px 0; }
+            .hero-btns .btn { width: 100%; justify-content: center; }
+            .glass-card { padding: 25px; }
+            .contact-grid { text-align: center; }
+            .contact-info div { margin-bottom: 1.5rem; }
+        }
+
+        /* Support for very small devices */
+        @media (max-width: 360px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            .logo { font-size: 1.1rem; }
+            .profile-blob { width: 220px; height: 220px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <div class="logo">AMJAD<span>.</span>TAREEKH</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#personal-profile">Personal Profile</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Work</a></li>
+                <li><a href="#certificates">Certificates</a></li>
+                <li><a href="#testimonials">Recommendations</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <span class="badge">amjad.tareekh@gmail.com</span>
+                    <h1>Welcome to <br> E-Portifolio</span></h1>
+                    <p>Hi, I’m Amjad. I’m a developer and designer in Bahrain who loves the challenge of making complex systems feel simple. I bridge the gap between heavy-duty code and clean UI to build tools that are secure, functional, and actually human-friendly</p>
+                    <div class="hero-btns">
+                        <a href="#contact" class="btn btn-primary">Start a Project <i class="fas fa-paper-plane"></i></a>
+                        <a href="src/PDF/cv.pdf" class="btn btn-outline" target="_blank">Download CV <i class="fas fa-download"></i></a>
+                        <a href="src/Word/Cover letter.docx" class="btn btn-outline">Download Cover Letter<i class="fas fa-download"></i></a>
+                    </div>
+                </div>
+                <div class="hero-image-container">
+                    <div class="profile-blob">
+                        <!-- Replace with Amjad's actual image if available -->
+                        <img src="src/images/personal photo.jpg" alt="Amjad Tareekh">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="personal-profile" class="section-padding">
+        <div class="container profile-container">
+            
+            <!-- Badge Container: Now positioned ABOVE the video and content grid -->
+            <div class="badge-container">
+                <span class="badge">Personal Profile</span>
+            </div>
+
+            <div class="interview-grid">
+                <!-- Video Column -->
+                <div class="video-wrapper">
+                    <div class="video-placeholder">
+                        <!-- Placeholder image: Replace src with your actual video thumbnail -->
+                         <video id="myVideo" controls playsinline poster="src/images/Video Thumbnail.png" class="profile-video-tag">
+                            <source src="src/Video/المقطع.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <!-- <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1200&auto=format&fit=crop" alt="Amjad Tareekh Profile Video"> -->
+                        
+                        <!-- Play Button with Pulse Animation -->
+                        <div class="play-button-outer" id="playBtn">
+                            <div class="play-button-inner">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Decorative Glow -->
+                    <div class="video-glow-effect"></div>
+                </div>
+
+                <!-- Content Column -->
+                <div class="interview-text-content">
+                    <h2 class="interview-heading">Professional Overview – <span>Amjad Tareekh</span></h2>
+                    
+                    <p class="interview-description">
+                        This introductory video showcases my expertise in software development and web design. It highlights my professional journey and key projects where I served as a Project Manager, emphasizing my skills in system analysis and digital solution building. The video also demonstrates my creative capabilities in UI/UX design, focusing on delivering seamless, responsive, and user-centered digital experiences.
+                    </p>
+
+                    <!-- Professional Quote Highlight -->
+                    <div class="interview-highlight">
+                        <i class="fas fa-quote-right"></i>
+                        <p>"My goal is to join a forward-thinking tech team where I can apply my skills in system design and cybersecurity to build secure, high-performance applications."</p>
+                    </div>
+
+                    <!-- Call to Action Button -->
+                    <a href="#contact" class="btn btn-outline">
+                        Discuss a Project <i class="fas fa-comments"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="about-layout">
+                <div class="about-image">
+                    <div class="glass-card" style="padding: 15px;">
+                        <img src="src/images/team work.jpg" alt="Workspace" style="width: 100%; border-radius: 12px; display: block;">
+                    </div>
+                </div>
+                <div class="about-text">
+                    <span class="badge">Professional Summary</span>
+                    <h3>Architecting the Digital Future</h3>
+                    <p>With a degree in Software Development from Bahrain Polytechnic, I blend technical precision with creative problem-solving. I don't just write code; I design systems that solve real-world problems.</p>
+                    <p>My background includes leadership roles in digital transformation projects, managing complex budgets, and ensuring high-availability network infrastructures across regional hubs.</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-top: 2rem;">
+                        <div class="glass-card" style="padding: 20px; text-align: center;">
+                            <h4 style="color: var(--accent-light); font-size: 1.2rem;">Oxford Cert</h4>
+                            <p style="font-size: 0.8rem; margin-top: 5px; color: var(--text-secondary);">System Design</p>
+                        </div>
+                        <div class="glass-card" style="padding: 20px; text-align: center;">
+                            <h4 style="color: var(--accent-light); font-size: 1.2rem;">4+ Years</h4>
+                            <p style="font-size: 0.8rem; margin-top: 5px; color: var(--text-secondary);">Total Tech Exp</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Portfolio -->
+    <section id="projects" class="section-padding" style="background: linear-gradient(to bottom, transparent, #050508);">
+        <div class="container">
+            <div class="section-title">
+                <span class="badge">My Portfolio</span>
+                <h2>Technical <span>Showcase</span></h2>
+            </div>
+
+            <div class="projects-grid">
+                <!-- SIMS -->
+                <div class="glass-card">
+                    <div class="project-img-box">
+                        <img src="src/images/SMIM.jpg" alt="SIMS Project">
+                    </div>
+                    <h3>SIMS Digital Transformation</h3>
+                    <p>Led a $60,000 project to modernize student management for 1,170 students. Orchestrated the feasibility study and centralized architecture.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Project Management</span>
+                        <span class="project-tag">SAD</span>
+                        <span class="project-tag">Web Dev</span>
+                    </div>
+                </div>
+
+                <!-- Networking -->
+                <div class="glass-card">
+                    <div class="project-img-box">
+                        <img src="src/images/Networking.jpeg" alt="Network Project">
+                    </div>
+                    <h3>GCC Enterprise Network</h3>
+                    <p>Designed a redundant WAN connecting Manama, Riyadh, Dubai, and Doha. Focused on high availability (99.9% uptime) and OSPF routing.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Cisco 2811</span>
+                        <span class="project-tag">WAN/LAN</span>
+                        <span class="project-tag">Security</span>
+                    </div>
+                </div>
+
+                <!-- SpaceQuest -->
+                <div class="glass-card">
+                    <div class="project-img-box">
+                        <img src="src/images/WebSite Project.jpeg" alt="SpaceQuest">
+                    </div>
+                    <h3>SpaceQuest Platform</h3>
+                    <p>An interactive educational platform with "Dark Mode" aesthetics. Simplifies complex astronomy concepts through visual storytelling.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">UI/UX</span>
+                        <span class="project-tag">Frontend</span>
+                        <span class="project-tag">Animation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certificates" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <span class="badge">Recognitions</span>
+                <h2>Verified <span>Certificates</span></h2>
+            </div>
+            <div class="certs-grid">
+                
+                <!-- 1. Bachelor Degree -->
+                <div class="glass-card cert-card">
+                    <div class="cert-info">
+                        <div class="cert-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <h4>Bachelor in Software Development</h4>
+                        <p>Bahrain Polytechnic</p>
+                        <span class="cert-date">Honors Degree</span>
+                    </div>
+                    <label for="cert-bachelor" class="btn btn-outline" style="margin-top:20px; padding:10px; font-size:0.8rem;">View Certificate <i class="fas fa-expand-alt"></i></label>
+                </div>
+                <input type="checkbox" id="cert-bachelor" class="cert-checkbox">
+                <div class="cert-modal">
+                    <label for="cert-bachelor" class="modal-close"><i class="fas fa-times"></i></label>
+                    <img src="src/images/Bachelor in Software Development.png" alt="Bachelor Certificate">
+                    <div class="modal-caption">
+                        <h3 style="color:var(--accent-light);">Bachelor in Software Development</h3>
+                        <p>Bahrain Polytechnic • Honors Degree</p>
+                    </div>
+                </div>
+
+                <!-- 2. Oxford - System Design -->
+                <div class="glass-card cert-card">
+                    <div class="cert-info">
+                        <div class="cert-icon"><i class="fas fa-university"></i></div>
+                        <h4>Advanced System Design</h4>
+                        <p>University of Oxford</p>
+                        <span class="cert-date">May 2024</span>
+                    </div>
+                    <label for="cert-oxford-1" class="btn btn-outline" style="margin-top:20px; padding:10px; font-size:0.8rem;">View Certificate <i class="fas fa-expand-alt"></i></label>
+                </div>
+                <input type="checkbox" id="cert-oxford-1" class="cert-checkbox">
+                <div class="cert-modal">
+                    <label for="cert-oxford-1" class="modal-close"><i class="fas fa-times"></i></label>
+                    <img src="src/images/advanced system design certeficate.jpeg" alt="Advanced System Design">
+                    <div class="modal-caption">
+                        <h3 style="color:var(--accent-light);">Advanced System Design</h3>
+                        <p>University of Oxford • May 2024</p>
+                    </div>
+                </div>
+
+                <!-- 3. Oxford - Database -->
+                <div class="glass-card cert-card">
+                    <div class="cert-info">
+                        <div class="cert-icon"><i class="fas fa-database"></i></div>
+                        <h4>Database Management</h4>
+                        <p>University of Oxford</p>
+                        <span class="cert-date">October 2023</span>
+                    </div>
+                    <label for="cert-oxford-2" class="btn btn-outline" style="margin-top:20px; padding:10px; font-size:0.8rem;">View Certificate <i class="fas fa-expand-alt"></i></label>
+                </div>
+                <input type="checkbox" id="cert-oxford-2" class="cert-checkbox">
+                <div class="cert-modal">
+                    <label for="cert-oxford-2" class="modal-close"><i class="fas fa-times"></i></label>
+                    <img src="src/images/database managment certificate.jpeg" alt="Database Management">
+                    <div class="modal-caption">
+                        <h3 style="color:var(--accent-light);">Database Management</h3>
+                        <p>University of Oxford • October 2023</p>
+                    </div>
+                </div>
+
+                <!-- 4. Cisco -->
+                <div class="glass-card cert-card">
+                    <div class="cert-info">
+                        <div class="cert-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h4>Cybersecurity Fundamentals</h4>
+                        <p>Cisco Networking Academy</p>
+                        <span class="cert-date">July 2022</span>
+                    </div>
+                    <label for="cert-cisco" class="btn btn-outline" style="margin-top:20px; padding:10px; font-size:0.8rem;">View Certificate <i class="fas fa-expand-alt"></i></label>
+                </div>
+                <input type="checkbox" id="cert-cisco" class="cert-checkbox">
+                <div class="cert-modal">
+                    <label for="cert-cisco" class="modal-close"><i class="fas fa-times"></i></label>
+                    <img src="src/images/cybersecurity fundamentals certificate.jpeg" alt="Cybersecurity Fundamentals">
+                    <div class="modal-caption">
+                        <h3 style="color:var(--accent-light);">Cybersecurity Fundamentals</h3>
+                        <p>Cisco Networking Academy • July 2022</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Add this section before the <section id="contact"> tag -->
+    <section id="testimonials" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <span class="badge">Testimonials</span>
+                <h2>Success <span>Stories</span></h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <!-- First Testimonial -->
+                <div class="testimonial-card glass-card">
+                    <div class="testimonial-content">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p>Recommendation from Al Jawhariya Markets</p>
+                        <div class="testimonial-user">
+                            <!-- Zoom system without JS -->
+                            <div class="zoom-box">
+                                <input type="checkbox" id="zoom-1">
+                                <label for="zoom-1" class="zoom-label">
+                                    <img src="src/images/al jawharya.jpg" alt="Recommendation 1">
+                                    <div class="zoom-overlay"><i class="fas fa-search-plus"></i></div>
+                                </label>
+                                <div class="full-screen-view">
+                                    <label for="zoom-1" class="close-btn"><i class="fas fa-times"></i></label>
+                                    <img src="src/images/al jawharya.jpg" alt="Full View">
+                                    <h3>Recommendation from Al Jawhariya Markets</h3>
+                                </div>
+                            </div>
+                            <div class="user-info">
+                                <h4>Market Manager</h4>
+                                <p>Sayed Jawad</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Second Testimonial -->
+                <div class="testimonial-card glass-card">
+                    <div class="testimonial-content">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p>Recommendation from Partner</p>
+                        <div class="testimonial-user">
+                            <!-- Zoom system without JS -->
+                            <div class="zoom-box">
+                                <input type="checkbox" id="zoom-2">
+                                <label for="zoom-2" class="zoom-label">
+                                    <img src="src/images/Recommendation for Amjad Tareekh.jpg" alt="Recommendation 2">
+                                    <div class="zoom-overlay"><i class="fas fa-search-plus"></i></div>
+                                </label>
+                                <div class="full-screen-view">
+                                    <label for="zoom-2" class="close-btn"><i class="fas fa-times"></i></label>
+                                    <img src="src/images/Recommendation for Amjad Tareekh.jpg" alt="Full View">
+                                    <h3>Recommendation from Partner</h3>
+                                </div>
+                            </div>
+                            <div class="user-info">
+                                <h4>Team Partner</h4>
+                                <p>Ali Aman</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="contact-container">
+                <div class="glass-card">
+                    <div style="text-align: center; margin-bottom: clamp(30px, 5vw, 50px);">
+                        <span class="badge">Get in Touch</span>
+                        <h2 style="font-family: 'Outfit', sans-serif; font-size: clamp(1.8rem, 4vw, 2.5rem);">Let's build your <span>vision</span></h2>
+                        <p style="color: var(--text-secondary); margin-top: 15px; font-size: 0.95rem;">Available for software development projects, system architecture consulting, and UI/UX design.</p>
+                    </div>
+                    
+                    <div class="contact-grid">
+                        <div class="contact-info">
+                            <div style="margin-bottom: 2rem;">
+                                <h4 style="color: var(--accent-light); margin-bottom: 8px; font-size: 1.1rem;">Email</h4>
+                                <p style="font-size: 0.95rem;">amjad@tareekh.com</p>
+                            </div>
+                            <div style="margin-bottom: 2rem;">
+                                <h4 style="color: var(--accent-light); margin-bottom: 8px; font-size: 1.1rem;">Location</h4>
+                                <p style="font-size: 0.95rem;">Bahrain / GCC Region</p>
+                            </div>
+                            <!-- Updated: Added Phone Number under Location -->
+                            <div style="margin-bottom: 2rem;">
+                                <h4 style="color: var(--accent-light); margin-bottom: 8px; font-size: 1.1rem;">Phone</h4>
+                                <p style="font-size: 0.95rem;">+973 3812 6265</p>
+                            </div>
+                            <div style="display: flex; gap: 15px; margin-top: 2rem;">
+                                <a href="#" class="glass-card" style="padding: 12px; border-radius: 50%; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="glass-card" style="padding: 12px; border-radius: 50%; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        
+                        <form class="contact-form" onsubmit="return false">
+                            <div class="input-group">
+                                <input type="text" placeholder="Full Name" required>
+                            </div>
+                            <div class="input-group">
+                                <input type="email" placeholder="Email Address" required>
+                            </div>
+                            <div class="input-group">
+                                <textarea rows="4" placeholder="How can I help you?" required></textarea>
+                            </div>
+                            <button class="btn btn-primary" style="justify-content: center; width: 100%;">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: clamp(30px, 5vw, 60px) 0; border-top: 1px solid var(--border); text-align: center; opacity: 0.6;">
+        <div class="container">
+            <p style="font-size: 0.85rem;">&copy; 2026 Amjad Tareekh. System Architect & Developer.</p>
+        </div>
+    </footer>
+    
+    <SCript>
+        // Get elements from the DOM
+        const video = document.getElementById('myVideo');
+        const playBtn = document.getElementById('playBtn');
+        const wrapper = document.querySelector('.video-wrapper');
+
+        /**
+         * Toggles the video playback state between play and pause
+         */
+        function togglePlay() {
+            if (video.paused) {
+                video.play();
+            } else {
+                video.pause();
+            }
+        }
+
+        /**
+         * Add click event listener to the entire container to ensure 
+         * responsiveness anywhere inside the video frame
+         */
+        wrapper.addEventListener('click', (e) => {
+            // Toggle play/pause when the container, video, or button is clicked
+            togglePlay();
+        });
+
+        /**
+         * Handle UI changes when the video starts playing
+         * Adds a CSS class to hide the button and disables pointer events 
+         * on the button so clicks go directly to the video
+         */
+        video.addEventListener('play', () => {
+            wrapper.classList.add('is-playing');
+            // Prevent the button from blocking clicks while it's invisible
+            playBtn.style.pointerEvents = 'none';
+        });
+
+        /**
+         * Handle UI changes when the video is paused
+         * Removes the CSS class to show the button and restores pointer events
+         */
+        video.addEventListener('pause', () => {
+            wrapper.classList.remove('is-playing');
+            // Enable clicks on the button again
+            playBtn.style.pointerEvents = 'auto';
+        });
+
+        /**
+         * Reset the UI state when the video reaches the end
+         */
+        video.addEventListener('ended', () => {
+            wrapper.classList.remove('is-playing');
+            playBtn.style.pointerEvents = 'auto';
+        });
+    </SCript>
+</body>
+</html>
